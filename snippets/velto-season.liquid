@@ -1,8 +1,10 @@
 {%- comment -%}
   Velto — living seasonal look (rendered in <head> of layout/theme.liquid).
   On/off and options: Theme settings → "Velto: Sezonas".
-  The month is taken from the visitor's clock in Riga time (Europe/Riga), so
-  the look changes by itself on the 1st of every month, even on cached pages.
+  The month is taken from the visitor's clock in Riga time (Europe/Riga). The
+  look switches to the next month early — on the 27th of the previous month
+  (Nov 27 → December look, Dec 27 → January…), even on cached pages.
+  Change the day: `switchDay` in the script below.
   Every month has its own accent colour, logo ornament and particles
   (snow, rain, petals, leaves, fireflies…): assets/velto-season.css + .js.
 
@@ -27,10 +29,16 @@
       } catch (e) {}
       m = parseInt(f, 10);
       if (!(m >= 1 && m <= 12)) {
+        var switchDay = 27, d, now = new Date();
         try {
-          m = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Riga', month: 'numeric' }).format(new Date()), 10);
+          var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Riga', month: 'numeric', day: 'numeric' }).formatToParts(now);
+          for (var i = 0; i < parts.length; i++) {
+            if (parts[i].type === 'month') m = parseInt(parts[i].value, 10);
+            if (parts[i].type === 'day') d = parseInt(parts[i].value, 10);
+          }
         } catch (e) {}
-        if (!(m >= 1 && m <= 12)) m = new Date().getMonth() + 1;
+        if (!(m >= 1 && m <= 12) || !(d >= 1)) { m = now.getMonth() + 1; d = now.getDate(); }
+        if (d >= switchDay) m = (m % 12) + 1;
       }
       var season = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][m - 1];
       var h = document.documentElement;
