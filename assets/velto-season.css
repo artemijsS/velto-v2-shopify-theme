@@ -4,7 +4,7 @@
    in <head> by the snippet, so the colours are right from the first paint. */
 
 /* ---------- monthly accent colours ---------- */
-.velto-season { --vs: 255, 255, 255; }
+.velto-season { --vs: 255, 255, 255; --vs-ink: 17, 17, 17; } /* --vs-ink: text on accent fills */
 .velto-m-1  { --vs: 125, 196, 255; } /* janvāris — ledus zils */
 .velto-m-2  { --vs: 182, 166, 255; } /* februāris — sarmas ceriņu */
 .velto-m-3  { --vs: 120, 220, 170; } /* marts — pirmā zaļuma piparmētra */
@@ -16,7 +16,7 @@
 .velto-m-9  { --vs: 236, 196, 64; }  /* septembris — bērzu zelts */
 .velto-m-10 { --vs: 240, 104, 56; }  /* oktobris — kļavu sarkanoranžs */
 .velto-m-11 { --vs: 222, 92, 110; }  /* novembris — dzērveņu sarkans */
-.velto-m-12 { --vs: 236, 200, 120; } /* decembris — silts sveču zelts */
+.velto-m-12 { --vs: 214, 40, 57; --vs-ink: 255, 255, 255; } /* decembris — Ziemassvētku sarkans */
 
 /* ---------- particles canvas (assets/velto-season.js) ---------- */
 .velto-season-fx {
@@ -41,7 +41,7 @@
   box-shadow: 0 0 12px rgba(var(--vs), 0.45);
 }
 
-.velto-season .cart-count-bubble { background: rgb(var(--vs)); color: #111; }
+.velto-season .cart-count-bubble { background: rgb(var(--vs)); color: rgb(var(--vs-ink)); }
 
 .velto-season :is(.velto-hero__eyebrow, .velto-ahero__eyebrow, .velto-best__eyebrow, .velto-cur__eyebrow,
   .velto-curated__eyebrow, .velto-deliv__eyebrow, .velto-spot__eyebrow, .velto-mine__label) {
@@ -54,11 +54,11 @@
 .velto-season .velto-mf__toggle[aria-pressed='true'] {
   border-color: rgb(var(--vs)) !important;
   background: rgb(var(--vs)) !important;
-  color: #111 !important;
+  color: rgb(var(--vs-ink)) !important;
 }
 
-.velto-season .velto-qa__stepper { background: rgb(var(--vs)); color: #111; }
-.velto-season .velto-qa__input { color: #111; }
+.velto-season .velto-qa__stepper { background: rgb(var(--vs)); color: rgb(var(--vs-ink)); }
+.velto-season .velto-qa__input { color: rgb(var(--vs-ink)); }
 
 .velto-season .velto-deliv-line__icon,
 .velto-season .velto-subnav__deliv-icon,
@@ -68,7 +68,7 @@
   .velto-season .velto-qa__add:hover {
     border-color: rgb(var(--vs));
     background: rgb(var(--vs));
-    color: #111;
+    color: rgb(var(--vs-ink));
   }
 
   .velto-season .product-form__submit:not([disabled]):hover,
@@ -77,7 +77,7 @@
   .velto-season .velto-acc__cta:hover {
     background: rgb(var(--vs)) !important;
     border-color: rgb(var(--vs)) !important;
-    color: #111 !important;
+    color: rgb(var(--vs-ink)) !important;
     opacity: 1 !important;
   }
 

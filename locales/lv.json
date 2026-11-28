@@ -123,7 +123,7 @@
       "inventory_in_stock": "Ir noliktavā",
       "inventory_in_stock_show_count": "Noliktavā: {{ quantity }}",
       "inventory_low_stock": "Maz atlicis",
-      "inventory_low_stock_show_count": "Atlikuši tikai {{ quantity }}",
+      "inventory_low_stock_show_count": "Maz atlicis: {{ quantity }}",
       "inventory_out_of_stock": "Nav noliktavā",
       "inventory_out_of_stock_continue_selling": "Ir noliktavā",
       "sku": "Preces kods",

@@ -1,0 +1,32 @@
+{%- comment -%}
+  Velto — free stock on product cards, only on the collection "noliktava"
+  (rendered in snippets/card-product.liquid under the price; styles are in
+  sections/main-collection-product-grid.liquid).
+  Free = Shopify "Available" (on hand minus already ordered), summed over the
+  product's tracked variants. 0 or below (sold into minus) → "Nav noliktavā".
+  Variants without inventory tracking are skipped; if none is tracked, nothing
+  is shown. Texts: products.product.inventory_* in locales (lv / en / ru).
+  Usage: {%- render 'velto-card-stock', product: card_product -%}
+{%- endcomment -%}
+{%- liquid
+  assign vcs_tracked = false
+  assign vcs_qty = 0
+  for v in product.variants
+    if v.inventory_management == 'shopify'
+      assign vcs_tracked = true
+      if v.inventory_quantity > 0
+        assign vcs_qty = vcs_qty | plus: v.inventory_quantity
+      endif
+    endif
+  endfor
+-%}
+{%- if vcs_tracked -%}
+  <p class="velto-card-stock caption{% if vcs_qty > 0 %} is-in{% endif %}">
+    <span class="velto-card-stock__dot" aria-hidden="true"></span>
+    {%- if vcs_qty > 0 -%}
+      {{- 'products.product.inventory_in_stock_show_count' | t: quantity: vcs_qty -}}
+    {%- else -%}
+      {{- 'products.product.inventory_out_of_stock' | t -}}
+    {%- endif -%}
+  </p>
+{%- endif -%}

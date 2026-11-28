@@ -1,6 +1,22 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  # free stock on cards only on the collection "noliktava"
+  assign show_stock = false
+  if collection.handle == 'noliktava'
+    assign show_stock = true
+  endif
+-%}
+{%- if show_stock -%}
+  {%- comment -%} free stock on cards (snippets/velto-card-stock.liquid) {%- endcomment -%}
+  <style>
+    .velto-card-stock { display: flex; align-items: center; gap: .6rem; margin: .4rem 0 0; line-height: 1.3; color: rgba(var(--color-foreground), .7); }
+    .velto-card-stock__dot { flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: rgb(200, 200, 200); }
+    .velto-card-stock.is-in { color: rgb(var(--color-foreground)); font-weight: 600; }
+    .velto-card-stock.is-in .velto-card-stock__dot { background: rgb(62, 214, 96); }
+  </style>
+{%- endif -%}
 
 {% if section.settings.image_shape == 'blob' %}
   {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
@@ -184,7 +200,8 @@
                       skip_styles: skip_card_product_styles,
                       quick_add: section.settings.quick_add,
                       section_id: section.id,
-                      product_view_context: 'collection'
+                      product_view_context: 'collection',
+                      show_stock: show_stock
                     %}
                   </li>
                   {%- assign skip_card_product_styles = true -%}
