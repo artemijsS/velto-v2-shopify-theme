@@ -416,13 +416,22 @@
    (sections/announcement-bar.liquid); "+2" = more active orders */
 .velto-ann-order strong { font-weight: 700; }
 
+/* the whole bar takes the accent: the colour of the month (--vs / --vs-ink,
+   assets/velto-season.css); with the seasonal look off, inverted theme colours */
+.utility-bar.velto-ann-active { background: rgb(var(--vs, var(--color-foreground))); }
+
+.utility-bar.velto-ann-active,
+.utility-bar.velto-ann-active .announcement-bar__link,
+.utility-bar.velto-ann-active .announcement-bar__link:hover,
+.utility-bar.velto-ann-active .announcement-bar__message { color: rgb(var(--vs-ink, var(--color-background))); }
+
 .velto-ann-more {
   display: inline-block;
   margin-left: 0.8rem;
   padding: 0 0.7rem;
   border-radius: 4rem;
-  background: rgb(var(--vs, var(--color-foreground)));
-  color: rgb(var(--vs-ink, var(--color-background)));
+  background: rgb(var(--vs-ink, var(--color-background)));
+  color: rgb(var(--vs, var(--color-foreground)));
   font-weight: 700;
   letter-spacing: 0;
 }
