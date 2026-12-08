@@ -190,7 +190,33 @@
       </div>
     </div>
 
-    <div class="velto-footer__credit">{%- render 'velto-credit' -%}</div>
+    <div class="velto-footer__credit{% if section.settings.show_salidzini %} velto-footer__credit--partner{% endif %}">
+      {%- if section.settings.show_salidzini -%}
+        {%- comment -%}
+          Salidzini.lv banner. Their rules require it on product pages (without
+          it the shop is moved to the higher fee); their checker looks for the
+          link to salidzini.lv. Link, image and caption are theirs — only the
+          size and brightness are toned down (assets/velto-footer.css).
+        {%- endcomment -%}
+        <a
+          class="velto-footer__salidzini"
+          href="https://www.salidzini.lv/"
+          target="_blank"
+          rel="noopener"
+          title="Labākās cenas interneta veikalos - Salidzini.lv"
+        >
+          <img
+            width="190"
+            height="60"
+            alt="Gudra iepirkšanās - Salidzini.lv"
+            src="https://static.salidzini.lv/images/logo_button_dark.webp"
+            loading="lazy"
+          >
+          <span>E-veikalu ceļvedis</span>
+        </a>
+      {%- endif -%}
+      {%- render 'velto-credit' -%}
+    </div>
   </div>
 
   {%- if section.settings.show_watermark -%}
@@ -236,6 +262,7 @@
     { "type": "header", "content": "Apakšā" },
     { "type": "text", "id": "company", "label": "Uzņēmums / rekvizīti" },
     { "type": "checkbox", "id": "payment_enable", "label": "Rādīt maksājumu veidus", "default": true },
+    { "type": "checkbox", "id": "show_salidzini", "label": "Rādīt Salidzini.lv banerīti", "info": "Salidzini.lv noteikumi prasa banerīti produktu lapās; bez tā veikalam piemēro paaugstinātu maksu.", "default": true },
     { "type": "checkbox", "id": "show_watermark", "label": "Liels logotips fonā", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
   ]

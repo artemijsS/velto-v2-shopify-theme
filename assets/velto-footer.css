@@ -336,6 +336,30 @@
   .velto-footer__credit { justify-content: flex-end; margin-top: 1.6rem; }
 }
 
+/* Salidzini.lv banner (required by their rules): theirs, but smaller and dimmed */
+.velto-footer__credit--partner { flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.6rem 2.4rem; }
+
+@media screen and (min-width: 750px) {
+  .velto-footer__credit--partner { justify-content: space-between; }
+}
+
+.velto-footer__salidzini {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  color: rgba(var(--color-foreground), 0.6);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.velto-footer__salidzini:hover,
+.velto-footer__salidzini:focus-visible { opacity: 1; }
+.velto-footer__salidzini img { display: block; width: 12.7rem; height: auto; }
+
 .velto-credit {
   display: inline-flex;
   color: rgb(var(--color-foreground));
