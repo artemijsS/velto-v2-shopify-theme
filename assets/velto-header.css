@@ -412,6 +412,21 @@
    ===================================================================== */
 .velto-ann-short { display: none; }
 
+/* the customer's active order in place of the announcement
+   (sections/announcement-bar.liquid); "+2" = more active orders */
+.velto-ann-order strong { font-weight: 700; }
+
+.velto-ann-more {
+  display: inline-block;
+  margin-left: 0.8rem;
+  padding: 0 0.7rem;
+  border-radius: 4rem;
+  background: rgb(var(--vs, var(--color-foreground)));
+  color: rgb(var(--vs-ink, var(--color-background)));
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
 @media screen and (max-width: 749px) {
   .velto-ann-full.has-short { display: none; }
   .velto-ann-short { display: inline; }

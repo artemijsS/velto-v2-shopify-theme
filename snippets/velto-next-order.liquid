@@ -1,0 +1,83 @@
+{%- comment -%}
+  Velto — the logged-in customer's active order: the one to be received next.
+  "Delivery date" (order attribute written by assets/velto-fulfil.js) is today
+  or later; among the 10 latest orders the nearest day wins, cancelled orders
+  are skipped. Used by the account popup (snippets/velto-account.liquid) and
+  the announcement bar (sections/announcement-bar.liquid).
+
+  Prints nothing when there is no such order, otherwise one line of fields
+  separated by "¦" (capture, strip, split: '¦'):
+    0 order name          #2441
+    1 day and time        Sv, 13.12., 14:00–15:00
+    2 method              Saņemšana uz vietas · Piegāde
+    3 place               pickup point name · delivery address (may be empty)
+    4 other active orders 0, 1, 2… (shown as "+2")
+    5 today               1 when the order is received today, else 0
+    6 link                "Mani pirkumi" page, or the order page when it is off
+{%- endcomment -%}
+{%- liquid
+  if customer
+    assign vno_today = 'now' | date: '%Y%m%d' | plus: 0
+    assign vno_best = 99999999
+    assign vno_order = nil
+    assign vno_more = -1
+    for o in customer.orders limit: 10
+      if o.cancelled
+        continue
+      endif
+      assign vno_d = o.attributes['Delivery date'] | remove: '-' | plus: 0
+      if vno_d >= vno_today
+        assign vno_more = vno_more | plus: 1
+        if vno_d < vno_best
+          assign vno_best = vno_d
+          assign vno_order = o
+        endif
+      endif
+    endfor
+
+    if vno_order
+      assign vno_date = vno_order.attributes['Delivery date']
+      assign vno_wi = vno_date | date: '%u' | plus: 0 | minus: 1
+      assign vno_days = 'velto.days.short_cap' | t | split: ','
+      assign vno_dm = vno_date | date: '%d.%m.'
+      assign vno_when = vno_days[vno_wi] | append: ', ' | append: vno_dm
+      assign vno_slot = vno_order.attributes['Delivery slot'] | replace: '-', '–'
+      if vno_slot != blank
+        assign vno_when = vno_when | append: ', ' | append: vno_slot
+      endif
+      if vno_order.attributes['Delivery method'] == 'pickup'
+        assign vno_how = 'velto.fulfil.method_pickup' | t
+        assign vno_place = vno_order.attributes['Pickup point']
+      else
+        assign vno_how = 'velto.fulfil.method_delivery' | t
+        assign vno_place = vno_order.attributes['Delivery address']
+      endif
+      assign vno_place = vno_place | default: '' | replace: '¦', ' ' | strip
+      assign vno_is_today = 0
+      if vno_best == vno_today
+        assign vno_is_today = 1
+      endif
+      assign vno_url = vno_order.customer_url
+      if settings.velto_mine_enable
+        capture vno_url
+          render 'velto-mine-url'
+        endcapture
+        assign vno_url = vno_url | strip
+      endif
+
+      echo vno_order.name | replace: '¦', ' '
+      echo '¦'
+      echo vno_when
+      echo '¦'
+      echo vno_how
+      echo '¦'
+      echo vno_place
+      echo '¦'
+      echo vno_more
+      echo '¦'
+      echo vno_is_today
+      echo '¦'
+      echo vno_url
+    endif
+  endif
+-%}

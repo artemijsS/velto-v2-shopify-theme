@@ -893,7 +893,7 @@
       "loading": "Ielādējam tavus pasūtījumus…",
       "load_error": "Neizdevās ielādēt pasūtījumus. Pārbaudi interneta savienojumu un mēģini vēlreiz.",
       "retry": "Mēģināt vēlreiz",
-      "upcoming": "Gaidāmie pasūtījumi",
+      "upcoming": "Aktīvie pasūtījumi",
       "today": "Šodien"
     },
     "pmore": {
@@ -921,7 +921,7 @@
       "perk_reorder": "Atkārto pasūtījumu ar vienu klikšķi",
       "perk_stats": "Redzi, ko pērc visbiežāk",
       "perk_status": "Seko līdzi pasūtījumu statusam",
-      "next_order": "Gaidāmais pasūtījums"
+      "next_order": "Aktīvais pasūtījums"
     },
     "variants": {
       "choose": "Izvēlēties",

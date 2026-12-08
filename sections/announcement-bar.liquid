@@ -12,6 +12,19 @@
   if section.blocks.size > 0
     assign announcement_bar = true
   endif
+
+  comment
+    Velto: a logged-in customer with an active order (snippets/velto-next-order.liquid)
+    sees that order here instead of the announcements
+  endcomment
+  assign vno = ''
+  if section.blocks.size > 0
+    capture vno
+      render 'velto-next-order'
+    endcapture
+  endif
+  assign vno = vno | strip | split: '¦'
+  assign pickup_label = 'velto.fulfil.method_pickup' | t
 -%}
 
 {% if social_icons %}
@@ -25,7 +38,26 @@
     {%- if section.settings.show_social and social_icons -%}
       {%- render 'social-icons' -%}
     {%- endif -%}
-    {%- if section.blocks.size == 1 -%}
+    {%- if vno.size == 7 -%}
+      {%- assign vno_more = vno[4] | plus: 0 -%}
+      <div
+        class="announcement-bar velto-ann-order{% if section.settings.show_social %} announcement-bar--one-announcement{% endif %}"
+        role="region"
+        aria-label="{{ 'velto.account.next_order' | t }}"
+      >
+        <a href="{{ vno[6] }}" class="announcement-bar__link link link--text focus-inset animate-arrow">
+          <p class="announcement-bar__message h5">
+            <span class="velto-ann-full has-short">
+              {{- 'velto.account.next_order' | t }} {{ vno[0] }}: <strong>{{ vno[1] }}</strong> · {{ vno[2] -}}
+              {%- if vno[3] != blank and vno[2] == pickup_label %}: {{ vno[3] }}{% endif -%}
+            </span>
+            <span class="velto-ann-short">{{ 'velto.account.next_order' | t }}: <strong>{{ vno[1] }}</strong></span>
+            {%- if vno_more > 0 %}<span class="velto-ann-more">+{{ vno_more }}</span>{% endif -%}
+            {{- 'icon-arrow.svg' | inline_asset_content -}}
+          </p>
+        </a>
+      </div>
+    {%- elsif section.blocks.size == 1 -%}
       <div
         class="announcement-bar{% if section.settings.show_social %} announcement-bar--one-announcement{% endif %}"
         role="region"
