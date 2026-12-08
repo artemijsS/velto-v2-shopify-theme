@@ -454,6 +454,53 @@ a.velto-mine__bar-row:hover .velto-mine__bar-name { text-decoration: underline; 
 .velto-mine__more:hover { border-color: rgb(var(--color-foreground)); }
 .velto-mine__none { padding: 2rem 0; text-align: center; }
 
+/* ---------- upcoming: day, time and place of the orders still to be received ---------- */
+.velto-mine__upcoming {
+  display: grid;
+  gap: 1.2rem;
+  padding: 2rem;
+  border-radius: 1.6rem;
+  border: 1px solid rgba(var(--color-foreground), 0.14);
+  background: rgba(var(--color-foreground), 0.045);
+}
+
+.velto-mine__up-list { display: grid; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+.velto-mine__up { display: flex; align-items: center; gap: 1.4rem; }
+.velto-mine__up + .velto-mine__up { padding-top: 1.4rem; border-top: 1px solid rgba(var(--color-foreground), 0.1); }
+
+.velto-mine__up-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.velto-mine__up-icon svg { width: 2rem; height: 2rem; }
+.velto-mine__up-body { flex: 1 1 auto; min-width: 0; }
+.velto-mine__up-when { margin: 0; font-size: 1.8rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+.velto-mine__up-when span { white-space: nowrap; }
+
+.velto-mine__up-when em {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 4rem;
+  background: rgb(var(--vs, var(--color-foreground)));
+  color: rgb(var(--vs-ink, var(--color-background)));
+  font-size: 1.1rem;
+  font-style: normal;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.velto-mine__up-how { margin: 0.2rem 0 0; font-size: 1.4rem; line-height: 1.45; color: rgba(var(--color-foreground), 0.7); }
+.velto-mine__up .velto-mine__link { flex: 0 0 auto; }
+
 /* ---------- history ---------- */
 .velto-mine__orders { display: grid; gap: 0.8rem; margin: 0; padding: 0; list-style: none; }
 
@@ -490,6 +537,9 @@ a.velto-mine__bar-row:hover .velto-mine__bar-name { text-decoration: underline; 
   text-transform: uppercase;
   letter-spacing: 0.08rem;
 }
+
+.velto-mine__order-when { margin: -0.6rem 0 0; font-size: 1.3rem; line-height: 1.4; color: rgba(var(--color-foreground), 0.6); }
+.velto-mine__order-when strong { color: rgb(var(--color-foreground)); font-weight: 600; }
 
 .velto-mine__order-foot {
   display: flex;

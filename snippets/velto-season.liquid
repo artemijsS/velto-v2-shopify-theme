@@ -12,6 +12,17 @@
   snippets/velto-halloween-active.liquid) the seasonal look is not loaded.
   A new holiday = add its "-active" check to the `holiday` capture below.
 
+  THE INSTAGRAM STORIES REPEAT THIS LOOK. Whenever a month's ornament or
+  particles change here, or a holiday is added, changed or removed, do the same
+  in the worker (velto-v2-shopify-theme-delivery-plugin, src/stories-season.js:
+  MONTHS, ORNAMENTS, readLook, ornament, seasonLayer). The worker reads this
+  page to see what is on: it looks for id="velto-season-data", the `var f = "…"`
+  line of the script below and, for a holiday, its data block (Halloween:
+  id="velto-hw-data"). A holiday the worker does not know leaves the stories
+  with no decoration at all, so add it there before it goes live here. The
+  accent colour is the one thing not repeated: in social media it is always
+  #F06838.
+
   Preview another month: Theme settings → "Velto: Sezonas" → Mēnesis, or add
   ?velto_season=1…12 to any page URL (remembered for the browser tab;
   ?velto_season=auto goes back to the real date).

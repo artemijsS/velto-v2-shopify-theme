@@ -879,7 +879,9 @@
       "stat_first": "First order: [date]",
       "loading": "Loading your orders…",
       "load_error": "Could not load your orders. Check your connection and try again.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "upcoming": "Upcoming orders",
+      "today": "Today"
     },
     "pmore": {
       "category": "More in {{ name }}",
@@ -905,7 +907,8 @@
       "guest_text": "No password needed: enter your e-mail and we will send you a one-time code.",
       "perk_reorder": "Reorder in one tap",
       "perk_stats": "See what you buy most",
-      "perk_status": "Track your orders"
+      "perk_status": "Track your orders",
+      "next_order": "Upcoming order"
     },
     "variants": {
       "choose": "Choose",

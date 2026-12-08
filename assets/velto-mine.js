@@ -1,6 +1,7 @@
 /* Velto — "Mani pirkumi" page (sections/velto-mine.liquid).
    Data: the logged-in customer's orders rendered by Liquid (JSON; guests are
-   sent to sign-in). Renders: last order + reorder, the period the data covers,
+   sent to sign-in). Renders: last order + reorder, upcoming orders (the day,
+   time and place chosen in the cart), the period the data covers,
    stat tiles, insights (most bought, categories, spend by month), order
    history and the "buy again" list with the card quantity stepper. */
 (() => {
@@ -175,6 +176,7 @@
       this.slot('empty').hidden = true;
       this.aggregate();
       this.renderLast();
+      this.renderUpcoming();
       this.renderPeriod();
       this.renderStats();
       if (this.valid.length >= 2) this.renderInsights();
@@ -354,6 +356,77 @@
         <div class="velto-mine__thumbs">${this.thumbs(o, 5)}</div>
         <p class="velto-mine__last-meta">${esc(this.itemsLabel(this.orderQty(o)))}${o.t ? ' · ' + esc(this.money(o.t)) : ''}</p>`;
       el.appendChild(this.reorderBtn(o, this.S.reorder, 'velto-mine__btn--wide'));
+      el.hidden = false;
+    }
+
+    /* ---------- when and how the order is received ----------
+       o.f = the choice made in the cart block (order attributes); orders made
+       before the block have none */
+    fulfil(o) {
+      const f = o.f;
+      const m = f && /^(\d{4})-(\d{2})-(\d{2})$/.exec(f.d || '');
+      if (!m) return null;
+      let when;
+      try {
+        when = new Intl.DateTimeFormat(this.lang === 'en' ? 'en-GB' : this.lang, {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          timeZone: 'UTC',
+        }).format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+      } catch (e) {
+        when = `${m[3]}.${m[2]}.${m[1]}`;
+      }
+      when = when.charAt(0).toUpperCase() + when.slice(1);
+      const pickup = f.m === 'pickup';
+      return {
+        ymd: f.d,
+        when,
+        slot: String(f.s || '').replace('-', '–'),
+        method: (pickup ? this.S.method_pickup : this.S.method_delivery) || '',
+        place: pickup ? [f.p, f.pa].filter(Boolean).join(', ') : f.a || '',
+      };
+    }
+
+    /* today's date by the Riga clock, as in the order attribute */
+    today() {
+      try {
+        const p = {};
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', year: 'numeric', month: '2-digit', day: '2-digit' })
+          .formatToParts(new Date())
+          .forEach((x) => (p[x.type] = x.value));
+        return `${p.year}-${p.month}-${p.day}`;
+      } catch (e) {
+        return new Date().toISOString().slice(0, 10);
+      }
+    }
+
+    /* ---------- upcoming: orders that are still to be received ---------- */
+    renderUpcoming() {
+      const el = this.slot('upcoming');
+      const today = this.today();
+      const list = this.valid
+        .map((o) => ({ o, f: this.fulfil(o) }))
+        .filter((x) => x.f && x.f.ymd >= today)
+        .sort((a, b) => (a.f.ymd + a.f.slot.padStart(11, '0') < b.f.ymd + b.f.slot.padStart(11, '0') ? -1 : 1));
+      el.hidden = true;
+      if (!list.length) return;
+      el.innerHTML =
+        `<p class="velto-mine__label">${esc(this.S.upcoming)}</p><ul class="velto-mine__up-list" role="list">` +
+        list
+          .map(({ o, f }) => {
+            const how = [f.method, f.place].filter(Boolean).join(': ');
+            return `<li class="velto-mine__up">
+              <span class="velto-mine__up-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke-linecap="round"/></svg></span>
+              <div class="velto-mine__up-body">
+                <p class="velto-mine__up-when">${esc(f.when)}${f.slot ? `, <span>${esc(f.slot)}</span>` : ''}${f.ymd === today ? ` <em>${esc(this.S.today)}</em>` : ''}</p>
+                ${how ? `<p class="velto-mine__up-how">${esc(how)}</p>` : ''}
+              </div>
+              ${o.u ? `<a class="velto-mine__link" href="${esc(o.u)}">${esc(o.n)}</a>` : `<strong class="velto-mine__link">${esc(o.n)}</strong>`}
+            </li>`;
+          })
+          .join('') +
+        '</ul>';
       el.hidden = false;
     }
 
@@ -629,6 +702,7 @@
       const PAGE = 6;
       let shown = PAGE;
       const items = this.orders.map((o) => {
+        const f = this.fulfil(o);
         const li = document.createElement('li');
         li.className = 'velto-mine__order' + (o.x ? ' is-cancelled' : '');
         li.innerHTML = `
@@ -637,6 +711,7 @@
             <span>${esc(this.fmtDate(o.date, true))}</span>
             ${o.x ? `<em>${esc(this.S.cancelled)}</em>` : ''}
           </div>
+          ${f ? `<p class="velto-mine__order-when">${esc(f.method)}${f.method ? ': ' : ''}<strong>${esc(f.when)}${f.slot ? ', ' + esc(f.slot) : ''}</strong></p>` : ''}
           <div class="velto-mine__thumbs velto-mine__thumbs--sm">${this.thumbs(o, 6)}</div>
           <div class="velto-mine__order-foot">
             <span>${esc(this.itemsLabel(this.orderQty(o)))}${o.t ? ' · <strong>' + esc(this.money(o.t)) + '</strong>' : ''}</span>

@@ -1,13 +1,64 @@
 {%- comment -%}
   Velto — account button + popup in the header (replaces Shopify's
   <shopify-account> widget, whose texts and look can't be styled).
-  Logged in: greeting, "Mani pirkumi", orders, profile, sign out.
+  Logged in: greeting, the upcoming order (the nearest day still ahead among
+  the 10 latest orders: day, time and place chosen in the cart, a dot on the
+  avatar), "Mani pirkumi", orders, profile, sign out.
   Guests: passwordless sign-in / sign-up that returns to the current page.
   Logic: assets/velto-account.js
 {%- endcomment -%}
 {%- liquid
   if customer
     assign initial = customer.first_name | default: customer.email | strip | slice: 0 | upcase
+
+    comment
+      the order to be received next: "Delivery date" (order attribute written by
+      assets/velto-fulfil.js) is today or later, the nearest one wins;
+      acc_more = how many other such orders there are (shown as "+2")
+    endcomment
+    assign acc_today = 'now' | date: '%Y%m%d' | plus: 0
+    assign acc_best = 99999999
+    assign acc_next = nil
+    assign acc_more = -1
+    for o in customer.orders limit: 10
+      if o.cancelled
+        continue
+      endif
+      assign acc_d = o.attributes['Delivery date'] | remove: '-' | plus: 0
+      if acc_d >= acc_today
+        assign acc_more = acc_more | plus: 1
+      endif
+      if acc_d >= acc_today and acc_d < acc_best
+        assign acc_best = acc_d
+        assign acc_next = o
+      endif
+    endfor
+    if acc_next
+      assign acc_date = acc_next.attributes['Delivery date']
+      assign acc_wi = acc_date | date: '%u' | plus: 0 | minus: 1
+      assign acc_days = 'velto.days.short_cap' | t | split: ','
+      assign acc_when = acc_days[acc_wi] | append: ', '
+      assign acc_dm = acc_date | date: '%d.%m.'
+      assign acc_when = acc_when | append: acc_dm
+      assign acc_slot = acc_next.attributes['Delivery slot'] | replace: '-', '–'
+      if acc_slot != blank
+        assign acc_when = acc_when | append: ', ' | append: acc_slot
+      endif
+      if acc_next.attributes['Delivery method'] == 'pickup'
+        assign acc_how = 'velto.fulfil.method_pickup' | t
+        assign acc_place = acc_next.attributes['Pickup point']
+      else
+        assign acc_how = 'velto.fulfil.method_delivery' | t
+        assign acc_place = acc_next.attributes['Delivery address']
+      endif
+      assign acc_next_url = acc_next.customer_url
+      if settings.velto_mine_enable
+        capture acc_next_url
+          render 'velto-mine-url'
+        endcapture
+        assign acc_next_url = acc_next_url | strip
+      endif
+    endif
   endif
   assign back = request.path | url_encode
 -%}
@@ -22,6 +73,10 @@
     {%- if customer -%}
       <span class="velto-acc__avatar" aria-hidden="true">{{ initial }}</span>
       <span class="visually-hidden">{{ 'velto.account.label' | t }}</span>
+      {%- if acc_next -%}
+        <span class="velto-acc__dot" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ 'velto.account.next_order' | t }}: {{ acc_when }}{% if acc_more > 0 %} (+{{ acc_more }}){% endif %}</span>
+      {%- endif -%}
     {%- else -%}
       <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
       <span class="visually-hidden">{{ 'customer.log_in' | t }}</span>
@@ -47,6 +102,23 @@
           <p class="velto-acc__mail">{{ customer.email }}</p>
         </div>
       </div>
+
+      {%- if acc_next -%}
+        <a class="velto-acc__next" href="{{ acc_next_url }}">
+          <span class="velto-acc__next-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4" stroke-linecap="round"/></svg></span>
+          <span class="velto-acc__next-body">
+            <span class="velto-acc__next-label">
+              {{- 'velto.account.next_order' | t }} {{ acc_next.name -}}
+              {%- if acc_best == acc_today %} <em>{{ 'velto.mine.today' | t }}</em>{% endif -%}
+            </span>
+            <strong>{{ acc_when }}</strong>
+            <span class="velto-acc__next-how">{{ acc_how }}{% if acc_place != blank %}: {{ acc_place }}{% endif %}</span>
+          </span>
+          {%- if acc_more > 0 -%}
+            <span class="velto-acc__next-more" aria-label="{{ 'velto.mine.upcoming' | t }}: {{ acc_more | plus: 1 }}">+{{ acc_more }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
 
       {%- if settings.velto_mine_enable -%}
         <a class="velto-acc__feature" href="{% render 'velto-mine-url' %}">

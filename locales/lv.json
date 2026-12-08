@@ -892,7 +892,9 @@
       "stat_first": "Pirmais pasūtījums: [date]",
       "loading": "Ielādējam tavus pasūtījumus…",
       "load_error": "Neizdevās ielādēt pasūtījumus. Pārbaudi interneta savienojumu un mēģini vēlreiz.",
-      "retry": "Mēģināt vēlreiz"
+      "retry": "Mēģināt vēlreiz",
+      "upcoming": "Gaidāmie pasūtījumi",
+      "today": "Šodien"
     },
     "pmore": {
       "category": "Citas preces kategorijā „{{ name }}”",
@@ -918,7 +920,8 @@
       "guest_text": "Parole nav vajadzīga: ievadi e-pastu, un mēs atsūtīsim vienreizēju kodu.",
       "perk_reorder": "Atkārto pasūtījumu ar vienu klikšķi",
       "perk_stats": "Redzi, ko pērc visbiežāk",
-      "perk_status": "Seko līdzi pasūtījumu statusam"
+      "perk_status": "Seko līdzi pasūtījumu statusam",
+      "next_order": "Gaidāmais pasūtījums"
     },
     "variants": {
       "choose": "Izvēlēties",

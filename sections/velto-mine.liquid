@@ -2,7 +2,8 @@
   Velto — "Mani pirkumi": everything the customer has bought.
   Logged in: orders come from Shopify (customer.orders, up to 50 latest) with
   live product data (price, availability, quantity rules, category from the
-  main menu). Guests: the carts they checked out on this device
+  main menu) and the day, time and place the customer chose in the cart
+  (order attributes written by assets/velto-fulfil.js). Guests: the carts they checked out on this device
   (saved by velto-card-qty.js in localStorage).
   Rendering, stats and "reorder" logic: assets/velto-mine.js.
 {%- endcomment -%}
@@ -70,6 +71,8 @@
           <button type="button" class="velto-mine__btn velto-mine__btn--ghost" data-retry>{{ 'velto.mine.retry' | t }}</button>
         </div>
       {%- endunless -%}
+
+      <section class="velto-mine__upcoming" data-slot="upcoming" hidden></section>
 
       <p class="velto-mine__period" data-slot="period" hidden></p>
 
@@ -143,7 +146,7 @@
                 {%- assign mine_total = paginate.items -%}
                 {%- for order in customer.orders -%}
                   {%- unless forloop.first -%},{%- endunless -%}
-                  {"n":{{ order.name | json }},"d":{{ order.created_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},"t":{{ order.total_price | default: 0 }},"x":{% if order.cancelled %}true{% else %}false{% endif %},"u":{{ order.customer_url | json }},"i":[
+                  {"n":{{ order.name | json }},"d":{{ order.created_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},"t":{{ order.total_price | default: 0 }},"x":{% if order.cancelled %}true{% else %}false{% endif %},"u":{{ order.customer_url | json }}{% if order.attributes['Delivery date'] != blank %},"f":{"m":{{ order.attributes['Delivery method'] | json }},"d":{{ order.attributes['Delivery date'] | json }},"s":{{ order.attributes['Delivery slot'] | json }},"p":{{ order.attributes['Pickup point'] | json }},"pa":{{ order.attributes['Pickup address'] | json }},"a":{{ order.attributes['Delivery address'] | json }}}{% endif %},"i":[
                     {%- assign first = true -%}
                     {%- for li in order.line_items -%}
                       {%- liquid
@@ -299,6 +302,10 @@
             },
             "unavailable": {{ 'velto.mine.unavailable' | t | json }},
             "cancelled": {{ 'velto.mine.cancelled' | t | json }},
+            "upcoming": {{ 'velto.mine.upcoming' | t | json }},
+            "today": {{ 'velto.mine.today' | t | json }},
+            "method_delivery": {{ 'velto.fulfil.method_delivery' | t | json }},
+            "method_pickup": {{ 'velto.fulfil.method_pickup' | t | json }},
             "other": {{ 'velto.mine.other' | t | json }},
             "period": {{ 'velto.mine.period' | t | json }},
             "period_cap": {{ 'velto.mine.period_cap' | t | json }},

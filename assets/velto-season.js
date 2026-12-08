@@ -3,7 +3,10 @@
    html.velto-season.velto-s-{winter|spring|summer|autumn}.velto-m-{1..12}.
    Colours, header edge, footer "ground" and announcement emojis are pure CSS
    (assets/velto-season.css); this file adds the logo ornament and the
-   falling/floating particles (snow, rain, petals, leaves, fireflies…). */
+   falling/floating particles (snow, rain, petals, leaves, fireflies…).
+   MONTHS and LOGO below are copied into the worker that draws the Instagram
+   stories (velto-v2-shopify-theme-delivery-plugin, src/stories-season.js):
+   change them there too. */
 (() => {
   if (window.veltoSeason) return;
   window.veltoSeason = true;
