@@ -88,6 +88,9 @@
 .velto-deliv__card {
   position: relative;
   display: grid;
+  /* minmax(0, …): without it the implicit auto column grows to the widest
+     child (the facts grid) and the card content is cut off on phones */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.8rem;
   padding: 2.8rem 2rem;
   border-radius: 1.2rem;

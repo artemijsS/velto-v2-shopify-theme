@@ -1589,7 +1589,7 @@ body.velto-vsheet-open { overflow: hidden; }
 /* ---------- Delivery / pickup at a glance (snippets/velto-fulfil-facts.liquid) ---------- */
 .velto-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
   gap: 1.2rem;
   margin: 2.4rem 0 0;
   padding: 0;
