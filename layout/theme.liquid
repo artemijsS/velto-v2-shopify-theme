@@ -362,6 +362,8 @@
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
+    {%- comment -%} line that opens the announcement (Theme settings → Velto: paziņojums) {%- endcomment -%}
+    {% render 'velto-popup-bar' %}
     {% sections 'header-group' %}
 
     <main
@@ -499,5 +501,7 @@
     {% render 'velto-halloween' %}
     {%- comment -%} seasonal: Christmas & New Year (Theme settings → Velto: Jaunais gads) {%- endcomment -%}
     {% render 'velto-new-year' %}
+    {%- comment -%} announcement on entry (Theme settings → Velto: paziņojums) {%- endcomment -%}
+    {% render 'velto-popup' %}
   </body>
 </html>

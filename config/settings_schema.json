@@ -1859,6 +1859,115 @@
     ]
   },
   {
+    "name": "Velto: paziņojums",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Paziņojums, kas apmeklētājam tiek parādīts vienu reizi, ienākot veikalā (svētku grafiks, izmaiņas piegādē, cits jaunums). Kad apmeklētājs to aizver, tas vairs netiek rādīts. Ja maina virsrakstu vai tekstu, paziņojums atkal tiek parādīts visiem."
+      },
+      {
+        "type": "checkbox",
+        "id": "velto_popup_enable",
+        "label": "Rādīt paziņojumu",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_from",
+        "label": "Rādīt no datuma",
+        "info": "Formāts GGGG-MM-DD, piem. 2026-12-14. Tukšs = rādīt uzreiz."
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_until",
+        "label": "Automātiski izslēgt no datuma",
+        "info": "Formāts GGGG-MM-DD, piem. 2026-12-28 — no šīs dienas paziņojums vairs netiek rādīts. Tukšs = neizslēgt automātiski."
+      },
+      {
+        "type": "header",
+        "content": "Teksts latviešu valodā"
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_title_lv",
+        "label": "Virsraksts"
+      },
+      {
+        "type": "textarea",
+        "id": "velto_popup_text_lv",
+        "label": "Teksts",
+        "info": "Katra rinda — atsevišķa rindkopa. Rinda ar bultiņu tiek attēlota kā grafika rinda «Pasūti → Saņem», piezīme aiz «|»: līdz svētdienai, 20. decembrim -> trešdien, 23. decembrī | tikai saņemšana uz vietas"
+      },
+      {
+        "type": "header",
+        "content": "Teksts krievu valodā"
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_title_ru",
+        "label": "Virsraksts"
+      },
+      {
+        "type": "textarea",
+        "id": "velto_popup_text_ru",
+        "label": "Teksts",
+        "info": "Ja virsraksts un teksts ir tukši, tiek rādīts teksts latviešu valodā."
+      },
+      {
+        "type": "header",
+        "content": "Teksts angļu valodā"
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_title_en",
+        "label": "Virsraksts"
+      },
+      {
+        "type": "textarea",
+        "id": "velto_popup_text_en",
+        "label": "Teksts",
+        "info": "Ja virsraksts un teksts ir tukši, tiek rādīts teksts latviešu valodā."
+      },
+      {
+        "type": "header",
+        "content": "Josla virs galvenes"
+      },
+      {
+        "type": "checkbox",
+        "id": "velto_popup_bar",
+        "label": "Rādīt joslu virs galvenes",
+        "info": "Izcelta josla, uz kuras noklikšķinot paziņojums atveras vēlreiz. Redzama tikai tad, kad tiek rādīts paziņojums.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_bar_lv",
+        "label": "Joslas teksts latviešu valodā",
+        "info": "Īss, piem. «Svētku grafiks». Tukšs = paziņojuma virsraksts."
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_bar_ru",
+        "label": "Joslas teksts krievu valodā"
+      },
+      {
+        "type": "text",
+        "id": "velto_popup_bar_en",
+        "label": "Joslas teksts angļu valodā"
+      },
+      {
+        "type": "header",
+        "content": "Saite"
+      },
+      {
+        "type": "url",
+        "id": "velto_popup_link",
+        "label": "Saite «Uzzināt vairāk»",
+        "info": "Piem., lapa «Piegāde un saņemšana». Tukšs = saites nav."
+      }
+    ]
+  },
+  {
     "name": "Velto marķējumi",
     "settings": [
       {

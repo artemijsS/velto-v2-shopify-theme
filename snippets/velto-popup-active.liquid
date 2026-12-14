@@ -1,0 +1,22 @@
+{%- comment -%}
+  Velto — is the announcement on right now? Outputs "on" or nothing.
+  Theme settings → "Velto: paziņojums" is enabled, today is on or after the
+  "from" date and before the "until" date (blank date = no limit on that
+  side), and there is something to show. Dates are the shop's time zone.
+  Usage: {%- capture vp -%}{% render 'velto-popup-active' %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  if settings.velto_popup_enable
+    assign vpa_today = 'now' | date: '%Y-%m-%d'
+    assign vpa_from = settings.velto_popup_from | strip
+    assign vpa_until = settings.velto_popup_until | strip
+    assign vpa_text = settings.velto_popup_title_lv | append: settings.velto_popup_text_lv | strip
+    if vpa_text != blank
+      if vpa_from == blank or vpa_today >= vpa_from
+        if vpa_until == blank or vpa_today < vpa_until
+          echo 'on'
+        endif
+      endif
+    endif
+  endif
+-%}

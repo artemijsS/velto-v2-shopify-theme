@@ -604,6 +604,14 @@
       "adult": "18+",
       "adult_note": "For adults only. You may be asked to show ID when you receive the order."
     },
+    "popup": {
+      "order": "Order",
+      "receive": "Receive",
+      "bar_more": "View",
+      "label": "Announcement",
+      "ok": "Got it",
+      "more": "Learn more"
+    },
     "compare": {
       "below_market": "{{ value }}% below market",
       "below_market_short": "−{{ value }}%",

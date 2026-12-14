@@ -617,6 +617,14 @@
       "adult": "18+",
       "adult_note": "Tikai pilngadīgām personām. Saņemot pasūtījumu, var lūgt uzrādīt personu apliecinošu dokumentu."
     },
+    "popup": {
+      "order": "Pasūti",
+      "receive": "Saņem",
+      "bar_more": "Skatīt",
+      "label": "Paziņojums",
+      "ok": "Sapratu",
+      "more": "Uzzināt vairāk"
+    },
     "compare": {
       "below_market": "{{ value }} % zem tirgus cenas",
       "below_market_short": "−{{ value }} %",
