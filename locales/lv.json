@@ -838,6 +838,9 @@
     "halloween": {
       "nav_label": "Helovīns"
     },
+    "new_year": {
+      "nav_label": "Svētkiem"
+    },
     "mine": {
       "nav_label": "Mani pirkumi",
       "nav_hint": "Atkārto pasūtījumu ar vienu klikšķi",

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Velto — holiday collection link for the header quick links (desktop
+  sub-nav and mobile chips). Rendered only while the New Year look is on
+  (snippets/velto-new-year-active.liquid) and the collection chosen in
+  Theme settings → "Velto: Jaunais gads" exists and has products, so it
+  disappears together with the decoration.
+  Params: class (link CSS class)
+{%- endcomment -%}
+{%- capture ny -%}{% render 'velto-new-year-active' %}{%- endcapture -%}
+{%- if ny contains 'on' -%}
+  {%- assign ny_col = settings.velto_ny_collection -%}
+  {%- if ny_col != blank and ny_col.products_count > 0 -%}
+    <li>
+      <a class="{{ class }} velto-ny-link" href="{{ ny_col.url }}" data-velto-quick>
+        <span class="velto-ny-link__icon" aria-hidden="true">🎄</span>
+        {{- 'velto.new_year.nav_label' | t -}}
+      </a>
+    </li>
+  {%- endif -%}
+{%- endif -%}

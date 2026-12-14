@@ -1806,6 +1806,59 @@
     ]
   },
   {
+    "name": "Velto: Jaunais gads",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Svētku noformējums: Ziemassvētku vecīša cepure uz logo, lampiņu virtene zem galvenes, sniegs, sarkani akcenti un salūts sākumlapā 31. decembrī un 1. janvārī. Ieslēdzas un izslēdzas pats pēc norādītajiem datumiem. Kamēr tas ir redzams, sezonas noformējums netiek rādīts."
+      },
+      {
+        "type": "checkbox",
+        "id": "velto_ny_enable",
+        "label": "Ieslēgt Jaunā gada noformējumu",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "velto_ny_from",
+        "label": "Rādīt no datuma",
+        "info": "Formāts GGGG-MM-DD, piem. 2026-12-14. Tukšs = rādīt uzreiz.",
+        "default": "2026-12-14"
+      },
+      {
+        "type": "text",
+        "id": "velto_ny_until",
+        "label": "Automātiski izslēgt no datuma",
+        "info": "Formāts GGGG-MM-DD, piem. 2027-01-08 — no šīs dienas noformējums vairs netiek rādīts (pēdējā diena — 7. janvāris). Tukšs = neizslēgt automātiski.",
+        "default": "2027-01-08"
+      },
+      {
+        "type": "checkbox",
+        "id": "velto_ny_snow",
+        "label": "Sniegs",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "velto_ny_garland",
+        "label": "Lampiņu virtene zem galvenes",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "velto_ny_fireworks",
+        "label": "Salūts sākumlapā 31. decembrī un 1. janvārī",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "velto_ny_collection",
+        "label": "Svētku kolekcija ātrajās saitēs",
+        "info": "Ja kolekcija izvēlēta un tajā ir preces, galvenē parādās saite «Svētkiem». Tukšs = saites nav."
+      }
+    ]
+  },
+  {
     "name": "Velto marķējumi",
     "settings": [
       {

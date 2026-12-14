@@ -825,6 +825,9 @@
     "halloween": {
       "nav_label": "Halloween"
     },
+    "new_year": {
+      "nav_label": "Holidays"
+    },
     "mine": {
       "nav_label": "My purchases",
       "nav_hint": "Reorder in one tap",

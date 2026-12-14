@@ -851,6 +851,9 @@
     "halloween": {
       "nav_label": "Хэллоуин"
     },
+    "new_year": {
+      "nav_label": "К праздникам"
+    },
     "mine": {
       "nav_label": "Мои покупки",
       "nav_hint": "Повторите заказ в один клик",

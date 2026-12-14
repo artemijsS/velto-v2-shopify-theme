@@ -8,8 +8,9 @@
   Every month has its own accent colour, logo ornament and particles
   (snow, rain, petals, leaves, fireflies…): assets/velto-season.css + .js.
 
-  Holidays win: while a holiday look is on (now: Halloween —
-  snippets/velto-halloween-active.liquid) the seasonal look is not loaded.
+  Holidays win: while a holiday look is on (Halloween —
+  snippets/velto-halloween-active.liquid; New Year —
+  snippets/velto-new-year-active.liquid) the seasonal look is not loaded.
   A new holiday = add its "-active" check to the `holiday` capture below.
 
   THE INSTAGRAM STORIES REPEAT THIS LOOK. Whenever a month's ornament or
@@ -18,7 +19,7 @@
   MONTHS, ORNAMENTS, readLook, ornament, seasonLayer). The worker reads this
   page to see what is on: it looks for id="velto-season-data", the `var f = "…"`
   line of the script below and, for a holiday, its data block (Halloween:
-  id="velto-hw-data"). A holiday the worker does not know leaves the stories
+  id="velto-hw-data", New Year: id="velto-ny-data"). A holiday the worker does not know leaves the stories
   with no decoration at all, so add it there before it goes live here. The
   accent colour is the one thing not repeated: in social media it is always
   #F06838.
@@ -27,7 +28,7 @@
   ?velto_season=1…12 to any page URL (remembered for the browser tab;
   ?velto_season=auto goes back to the real date).
 {%- endcomment -%}
-{%- capture holiday -%}{% render 'velto-halloween-active' %}{%- endcapture -%}
+{%- capture holiday -%}{% render 'velto-halloween-active' %}{% render 'velto-new-year-active' %}{%- endcapture -%}
 {%- if settings.velto_season_enable and holiday == blank -%}
   <script>
     (function () {

@@ -1,0 +1,28 @@
+{%- comment -%}
+  Velto — Christmas & New Year decoration (holiday add-on).
+  On/off: Theme settings → "Velto: Jaunais gads". Turns itself on from the
+  "from" date and off from the "until" date. Everything lives in this snippet
+  + assets/velto-new-year.css + assets/velto-new-year.js (+ velto-new-year-active
+  / velto-new-year-link snippets for the header quick link); to remove it for
+  good delete those files, the `render 'velto-new-year'` line in
+  layout/theme.liquid, the `render 'velto-new-year-link'` lines in
+  velto-subnav / velto-mnav and the check in snippets/velto-season.liquid.
+
+  THE INSTAGRAM STORIES REPEAT THIS LOOK: the worker
+  (velto-v2-shopify-theme-delivery-plugin, src/stories-season.js) recognises
+  it by id="velto-ny-data" below. Change the hat or the snow here — change it
+  there too.
+{%- endcomment -%}
+{%- capture ny_on -%}{% render 'velto-new-year-active' %}{%- endcapture -%}
+{%- if ny_on contains 'on' -%}
+  <script>document.documentElement.classList.add('velto-ny');</script>
+  {{ 'velto-new-year.css' | asset_url | stylesheet_tag }}
+  <script type="application/json" id="velto-ny-data">
+    {
+      "snow": {{ settings.velto_ny_snow | json }},
+      "garland": {{ settings.velto_ny_garland | json }},
+      "fireworks": {{ settings.velto_ny_fireworks | json }}
+    }
+  </script>
+  <script src="{{ 'velto-new-year.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
