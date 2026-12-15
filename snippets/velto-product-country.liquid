@@ -16,6 +16,13 @@
   assign country = product.metafields.custom.country.value
   assign c_code = country.code.value | default: country.system.handle | downcase | strip
   assign c_title = country.title.value | default: c_code | strip
+  comment
+    "uk" is not an ISO code (the United Kingdom is "gb"), but it is an easy
+    mistake to make in the metaobject, so map it to the right flag file.
+  endcomment
+  if c_code == 'uk'
+    assign c_code = 'gb'
+  endif
 -%}
 {%- if country != blank and c_code != blank -%}
   {%- assign c_file = 'velto-flag-' | append: c_code | append: '.svg' -%}
