@@ -21,6 +21,26 @@
     endif
   endfor
 
+  comment
+    Sub-category chips are not shown for the menu groups listed in the
+    "hide_subs" setting (collection handles, comma separated) — e.g. "Jaunumi",
+    whose menu children are other selections, not parts of it.
+  endcomment
+  assign show_subs = false
+  if parent_link and parent_link.links.size > 0
+    assign show_subs = true
+    if parent_link.type == 'collection_link'
+      assign hide_subs = section.settings.hide_subs | downcase | split: ','
+      for h in hide_subs
+        assign hs = h | strip
+        if hs != blank and hs == parent_link.object.handle
+          assign show_subs = false
+          break
+        endif
+      endfor
+    endif
+  endif
+
   assign qf_name = ''
   assign qf_value = ''
   assign qf_count = 0
@@ -164,7 +184,7 @@
     {%- endif -%}
   </div>
 
-  {%- if parent_link and parent_link.links.size > 0 or has_filters -%}
+  {%- if show_subs or has_filters -%}
     <div class="page-width">
       <div class="velto-chips-wrap">
         <ul class="velto-chips" role="list">
@@ -195,11 +215,11 @@
               </a>
             </li>
           {%- endif -%}
-          {%- if has_filters and parent_link and parent_link.links.size > 0 -%}
+          {%- if has_filters and show_subs -%}
             <li class="velto-chips__sep" aria-hidden="true"></li>
           {%- endif -%}
 
-          {%- if parent_link and parent_link.links.size > 0 -%}
+          {%- if show_subs -%}
             <li>
               <a class="velto-chip{% if parent_link.active %} is-active{% endif %}" href="{{ parent_link.url }}"{% if parent_link.active %} aria-current="page"{% endif %}>
                 {{ 'velto.all' | t }}
@@ -277,6 +297,13 @@
   "class": "section",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Izvēlne apakškategorijām", "default": "main-menu" },
+    {
+      "type": "text",
+      "id": "hide_subs",
+      "label": "Kategorijas bez apakškategoriju izvēles",
+      "default": "jaunumi",
+      "info": "Kolekciju nosaukumi adresē (handle), atdalīti ar komatu. Šīm izvēlnes grupām apakškategoriju pogas netiek rādītas."
+    },
     { "type": "checkbox", "id": "show_description", "label": "Rādīt aprakstu", "default": true },
     { "type": "checkbox", "id": "show_collage", "label": "Rādīt produktu kolāžu (datorā)", "default": true },
     { "type": "header", "content": "Ātrais filtrs" },

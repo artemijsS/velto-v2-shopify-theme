@@ -102,6 +102,8 @@
 .product .product__info-container > variant-radios { margin-top: 2rem; }
 .product .product__info-container > div:has(> form.installment):not(:has(shopify-payment-terms)) { display: none; }
 .product .product__info-container > .velto-deliv-line { margin-top: 1.6rem; }
+/* the notice about changed dates sits right under the delivery line; the reset above removes its own margin */
+.product .product__info-container > .velto-notice { margin-top: 1.6rem; }
 .product .product__info-container > .product__description { margin-top: 3.2rem; }
 .product .product__info-container > .share-button { margin-top: 1.6rem; }
 

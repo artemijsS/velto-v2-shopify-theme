@@ -33,6 +33,7 @@
       "type": "velto-collection-hero",
       "settings": {
         "menu": "main-menu",
+        "hide_subs": "jaunumi",
         "show_description": true,
         "show_collage": true,
         "quick_filter_label": "@velto.content.nav.quick_great_price",
