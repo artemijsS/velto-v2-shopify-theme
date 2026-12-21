@@ -49,6 +49,15 @@
 
 .velto-ny-garland svg { display: block; }
 
+/* hide the garland while the search (or the mobile menu drawer) is open —
+   otherwise the bulbs sit on top of the search dropdown */
+.velto-ny-garland { transition: opacity .2s ease; }
+.header-wrapper:has(details-modal > details[open]) > .velto-ny-garland,
+.header-wrapper:has(.menu-drawer-container[open]) > .velto-ny-garland {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .velto-ny-bulb {
   animation: velto-ny-twinkle var(--t, 2s) ease-in-out var(--d, 0s) infinite;
 }
