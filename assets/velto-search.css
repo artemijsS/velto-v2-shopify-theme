@@ -2,14 +2,21 @@
 
 /* ---------- overlay ---------- */
 .header details[open] .modal-overlay::after {
+  /* .header is position: relative and only page-width wide (velto-header.css),
+     so stretch the overlay from the centre to the full viewport width —
+     otherwise it stops at the container edges and shows as a box */
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  border-top: 1px solid rgba(var(--color-foreground), 0.08);
   background-color: rgba(0, 0, 0, 0.62);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 
-.header .search-modal {
-  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
-}
+/* 100vw includes the scrollbar — don't let it add a horizontal scroll */
+body:has(.header details[open] .modal-overlay) { overflow-x: clip; }
+
+.header .search-modal { border-bottom: 0; }
 
 /* ---------- input: big pill ---------- */
 :is(.search-modal, .template-search) .search-modal__form { max-width: 82rem; }
